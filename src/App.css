@@ -1,0 +1,252 @@
+:root {
+  --bg-color: #f0f4f8;
+  --header-bg: #ffffff;
+  --text-main: #2d3436;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --btn-shadow: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.header {
+  background: var(--header-bg);
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px var(--shadow-color);
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: #636e72;
+}
+
+.panel {
+  padding: 0 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  color: #b2bec3;
+  margin: 16px 0 8px 4px;
+  letter-spacing: 1px;
+}
+
+/* Grids */
+.main-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sub-grid {
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+}
+
+/* Button Styles */
+.btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 16px;
+  background: white;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.05s ease-in-out;
+  box-shadow: 0 6px 0 var(--btn-shadow), 0 8px 15px var(--shadow-color);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 6px; /* Space for shadow */
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 16px 16px 0 0;
+}
+
+.btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 var(--btn-shadow), 0 2px 4px var(--shadow-color);
+  filter: brightness(0.9);
+}
+
+.btn:active::after {
+  opacity: 0;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 6px 0 var(--btn-shadow), 0 8px 15px var(--shadow-color); /* Keep original shadow */
+}
+
+.btn img {
+  width: 100%;
+  height: auto;
+  max-width: 60px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.btn:not(.image-only) img {
+  margin-bottom: 8px;
+}
+
+.btn span {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #636e72;
+}
+
+/* Large Button Modifier */
+.btn.large {
+  padding: 12px;
+  border: 4px solid var(--btn-color);
+}
+
+.btn.large img {
+  max-width: 100%;
+  max-height: 120px;
+}
+
+.btn.image-only {
+  padding: 12px;
+}
+
+.btn.image-only img {
+  max-width: 100%;
+  max-height: 90px;
+}
+
+/* Small Button Modifier */
+.btn.small {
+  border: 2px solid var(--btn-color);
+}
+
+/* Message Box */
+.message-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message-box {
+  display: flex;
+  gap: 8px;
+  background: white;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.character-count {
+  text-align: right;
+  font-size: 0.75rem;
+  color: #b2bec3;
+  padding-right: 8px;
+}
+
+.message-input {
+  flex: 1;
+  border: 2px solid #dfe6e9;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1.2rem; /* Larger font size */
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.message-input:focus {
+  border-color: #54A0FF;
+}
+
+.send-btn {
+  background: #54A0FF;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 24px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 4px 0 #2e86de;
+}
+
+.send-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.send-btn:disabled {
+  background: #dfe6e9;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 40px 20px 20px;
+  color: #b2bec3;
+}
+
+.footer p {
+  font-size: 0.7rem;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(45, 52, 54, 0.9);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+  z-index: 1000;
+}
+
+@keyframes slideUp {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
